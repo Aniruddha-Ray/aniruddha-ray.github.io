@@ -8,7 +8,7 @@ export const projects = [
     meta: "Imagine Cup 2026. Mar 2026 – ongoing",
     repo: "https://github.com/Aniruddha-Ray/deepfake-voice-guard",
     points: [
-      "A streaming voice-risk system built on fine-tuned WavLM-Base+. It flags AI-cloned voices from the first 2 seconds and recommends allow, verify or escalate; it never rejects a caller automatically.",
+      "A streaming voice-risk system built on fine-tuned WavLM-Base+. It gives its first verdict after 2 seconds of speech and recommends allow, verify or escalate; it never rejects a caller automatically.",
       "Trained and evaluated on ASVspoof 5 and 2019 with simulated telephony impairments, plus external phone-channel sets.",
       "SHAP explanations are checked for faithfulness, then phrased by an LLM whose wording is verified, with a template fallback. Scam intent in the transcript can raise the risk decision but never lower it.",
       "Runs on FastAPI/WebSocket and Kafka with CPU and GPU Docker images, Prometheus/Grafana monitoring, 200+ tests and GitHub Actions CI. GPU inference takes about 63 ms per 10 s call.",
@@ -18,7 +18,7 @@ export const projects = [
       tone: "blue",
       groups: [
         {
-          title: "Equal error rate (lower is better)",
+          title: "Equal error rate on 10 s windows (lower is better)",
           max: 15,
           bars: [
             { label: "In-the-Wild", value: 4.5, text: "4.5%", main: true },
@@ -31,13 +31,14 @@ export const projects = [
   },
   {
     id: "multi-agent-pipeline",
-    title: "Adaptive multi-agent data science pipeline",
-    meta: "ISI Kolkata internship. May 2026 – Aug 2026",
+    title: "Multi-agent data science pipeline",
+    meta: "ISI Kolkata internship. May 2026 – Aug 2026; tested Dec 2026",
     repo: "https://github.com/Aniruddha-Ray/Multi-Agent-Autonomous-Pipeline-for-Data-Science",
     points: [
-      "A LangGraph system in which LLM-driven planning automates the data science workflow from exploration to evaluation.",
-      "A critic evaluates each experiment and feeds the result back to refine the workflow over successive iterations.",
-      "FastAPI backend and Streamlit frontend, with PostgreSQL for structured storage and FAISS for vector memory and retrieval.",
+      "An agentic workflow with 5 LLM-driven agents (planning, EDA, feature engineering, model selection, critique), structured outputs, a revision loop and RAG-based planning that retrieves similar past runs from FAISS.",
+      "Evaluated on 7 public datasets against rule-based, LightGBM and Optuna baselines; 70/70 LLM calls (Claude Haiku 5.5) returned schema-valid output.",
+      "Plain Optuna matched or beat the agents on all 7 datasets; the evaluation identified missing final retraining and a critic loop that kept its last, not best, attempt.",
+      "Traced and fixed a native SHAP crash on multiclass CatBoost models, raising completed runs from 5/7 to 7/7.",
     ],
     stack: ["Python", "LangGraph", "Groq", "FastAPI", "Streamlit", "PostgreSQL", "FAISS"],
     panel: {
@@ -55,23 +56,17 @@ export const projects = [
     repo: "https://github.com/Aniruddha-Ray/Dynamic-Pricing-for-Urban-Parking-Lots",
     points: [
       "A real-time engine that re-prices 14 parking lots on every sensor reading, using a Pathway streaming pipeline with per-lot state and daily window aggregation.",
-      "Three models: linear, weighted demand (occupancy, queue, traffic, special days, vehicle type) and competitive rerouting.",
+      "Linear, weighted-demand (occupancy, queue, traffic, special days, vehicle type) and competitive rerouting models within a $5–$20 band; prices are independent of lot reporting order, and a Pathway streaming pipeline reproduces the per-lot models' prices (identical end-of-day results across 1,022 lot-days).",
       "Cleaned 18K+ readings, catching 86 duplicates, 241 over-capacity readings and one lot mis-geocoded by about 1,500 km.",
       "Ships with a Bokeh/Panel dashboard, a FastAPI service, 49 tests and Docker packaging.",
     ],
     stack: ["Python", "Pandas", "NumPy", "Pathway", "Bokeh", "Panel", "FastAPI", "Docker", "Pytest"],
     panel: {
       tone: "yellow",
-      groups: [
-        {
-          title: "How closely price follows occupancy (correlation)",
-          max: 1,
-          bars: [
-            { label: "Before", value: 0.7, text: "0.70" },
-            { label: "After", value: 0.94, text: "0.94", main: true },
-          ],
-        },
-      ],
+      flow: {
+        title: "From reading to price",
+        steps: ["Read a sensor update", "Reject stale or duplicate readings", "Score demand", "Adjust for nearby lots", "Publish the price"],
+      },
       note: "Prices stay within a fixed $5–$20 band.",
     },
   },

@@ -9,7 +9,6 @@ export const skills = [
     ["LLM systems", "LLMs, LangGraph, agentic AI, multi-agent systems, RAG, FAISS vector search, prompt engineering, Groq API"],
     ["Model engineering", "Fine-tuning (WavLM), real-time inference, model evaluation, explainability (SHAP)"],
     ["MLOps", "Docker (CPU/GPU), GitHub Actions CI/CD, Prometheus, Grafana, Oracle Cloud Infrastructure"],
-    ["Familiar with", "LLM fine-tuning, LLM caching, guardrails, agent harnesses"],
   ] },
   { group: "Data science", rows: [
     ["Analysis", "Pandas, NumPy, EDA, statistical analysis, hypothesis testing, bootstrap confidence intervals"],
@@ -20,7 +19,6 @@ export const skills = [
     ["Backend", "FastAPI, REST APIs, WebSockets, Apache Kafka"],
     ["Databases", "PostgreSQL, MySQL, SQLite"],
     ["Web UI", "Streamlit, Panel, Bokeh"],
-    ["Familiar with", "System design"],
   ] },
   { group: "Programming", rows: [
     ["Languages", "Python, C++, C, SQL"],

@@ -6,13 +6,13 @@ export const experience = [
     when: "Jan 2027 – Mar 2027",
     where: "Bangalore, India",
     badge: "Incoming",
-    points: ["Will work on full-stack development, distributed systems, API design and agentic AI development."],
+    points: [],
   },
   {
     org: "IIT Bhubaneswar, VISMA Lab",
     role: "Winter research intern, multimodal medical AI",
     when: "Dec 2026 – Present",
-    where: "Bhubaneswar, India",
+    where: "Bhubaneswar, India (remote)",
     points: [
       "Researching boundary-aware multimodal deep learning to stratify malignancy risk in early-stage (I/II) ovarian tumors from ultrasound, CT and clinical-tabular data.",
       "Exploring tumor segmentation and boundary-aware features that capture shape, texture and radiomics despite ultrasound speckle noise and unclear tumor edges.",
@@ -39,7 +39,7 @@ export const experience = [
     where: "Kolkata, India (hybrid)",
     points: [
       "Trained intensively in statistics, machine learning, deep learning, computer vision, LLMs, agentic AI and cloud computing.",
-      "Designed an adaptive multi-agent pipeline for automated ML experimentation, graded Excellent (22/30).",
+      "Designed an adaptive multi-agent pipeline for automated ML experimentation, graded Excellent.",
       "Covered preprocessing, feature engineering, model development, evaluation, workflow automation and deployment under faculty mentorship.",
     ],
     more: { label: "See the multi-agent pipeline", url: "#multi-agent-pipeline" },

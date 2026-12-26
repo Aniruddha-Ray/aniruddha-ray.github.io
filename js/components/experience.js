@@ -10,7 +10,7 @@ const job = (j) => `
     <div>
       <h3>${esc(j.org)}</h3>
       <p class="role">${esc(j.role)}</p>
-      ${points(j.points)}
+      ${j.points.length ? points(j.points) : ""}
       ${j.more ? `<p class="more"><a href="${esc(j.more.url)}">${esc(j.more.label)}</a></p>` : ""}
     </div>
   </article>`;
