@@ -1,0 +1,9 @@
+.skill { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 12px clamp(24px, 4vw, 64px); padding-block: 26px; border-top: 1px solid #5a6fd6; }
+.skill:last-child { padding-bottom: 0; }
+.skill h3 { color: var(--yellow); }
+.skill dl { display: grid; gap: 10px; }
+.skill dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 20px; }
+.skill dt { color: var(--blue-pale); }
+@media (max-width: 760px) {
+  .skill, .skill dl > div { grid-template-columns: minmax(0, 1fr); }
+}

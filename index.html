@@ -3,675 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aniruddha Ray — Data Science & Applied ML</title>
-<meta name="description" content="Aniruddha Ray — B.Tech CSE, IIEST Shibpur. Data science, deep learning and domain-informed ML across medical imaging, geology and markets.">
+<title>Aniruddha Ray</title>
+<meta name="description" content="Aniruddha Ray, computer science undergraduate at IIEST Shibpur. Medical image segmentation, voice-fraud detection and agentic AI: research, internships and projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aniruddha Ray">
+<meta property="og:description" content="Medical image segmentation, voice-fraud detection and agentic AI: research, internships and projects.">
+<meta property="og:url" content="https://aniruddha-ray.github.io/">
+<link rel="canonical" href="https://aniruddha-ray.github.io/">
+<meta name="theme-color" content="#1e3fd8">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0f1512;
-    --bg-soft:#151d19;
-    --panel:#1a231e;
-    --ink:#f3efe3;
-    --ink-dim:#9fab9f;
-    --ink-faint:#6a756a;
-    --rust:#c1622b;
-    --ochre:#d1a24a;
-    --teal:#4a8f83;
-    --line: rgba(243,239,227,0.12);
-    --maxw: 780px;
-  }
-
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
-  }
-
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Work Sans', sans-serif;
-    font-weight:400;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-
-  a{color:inherit;}
-
-  ::selection{ background:var(--rust); color:var(--bg); }
-
-  .grain{
-    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:0.035; mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ---------- CORE RAIL (signature element) ---------- */
-  .rail{
-    position:fixed; left:0; top:0; bottom:0; width:56px;
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    z-index:40;
-    padding:28px 0;
-    border-right:1px solid var(--line);
-    background:linear-gradient(180deg, rgba(15,21,18,0.4), rgba(15,21,18,0.75));
-  }
-  @media (min-width:900px){ .rail{ display:flex; } }
-
-  .rail-track{
-    position:relative;
-    width:3px;
-    flex:1;
-    background:var(--line);
-    border-radius:2px;
-    overflow:visible;
-  }
-  .rail-band{
-    position:absolute; left:-1px; width:5px; border-radius:2px;
-    opacity:0.35;
-    transition:opacity .4s ease, box-shadow .4s ease;
-  }
-  .rail-band.active{ opacity:1; box-shadow:0 0 10px 1px currentColor; }
-
-  .rail-marker{
-    position:absolute; left:14px;
-    font-family:'Space Mono', monospace;
-    font-size:10px;
-    letter-spacing:0.03em;
-    color:var(--ink-faint);
-    white-space:nowrap;
-    transform:translateY(-50%);
-    transition:color .3s ease;
-  }
-  .rail-marker.active{ color:var(--ink); }
-
-  .rail-cap{
-    font-family:'Space Mono', monospace;
-    font-size:9px;
-    color:var(--ink-faint);
-    letter-spacing:0.08em;
-  }
-
-  /* ---------- MOBILE PROGRESS ---------- */
-  .top-progress{
-    position:fixed; top:0; left:0; height:2px; background:var(--rust);
-    z-index:60; width:0%; transition:width .1s linear;
-  }
-
-  /* ---------- NAV ---------- */
-  nav.corner{
-    position:fixed; top:24px; right:28px; z-index:50;
-    font-family:'Space Mono', monospace;
-    font-size:11px;
-    text-align:right;
-  }
-  nav.corner ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
-  nav.corner a{
-    text-decoration:none; color:var(--ink-faint); display:flex; gap:8px; justify-content:flex-end; align-items:baseline;
-    transition:color .25s ease;
-  }
-  nav.corner a .n{ color:var(--ink-faint); opacity:0.6; }
-  nav.corner a:hover, nav.corner a.active{ color:var(--ink); }
-  nav.corner a.active .n{ color:var(--rust); opacity:1; }
-  @media (max-width:640px){ nav.corner{ display:none; } }
-
-  /* ---------- LAYOUT ---------- */
-  main{
-    padding-left:0;
-  }
-  @media (min-width:900px){ main{ padding-left:56px; } }
-
-  section{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding:120px 32px 100px;
-    position:relative;
-  }
-  @media (min-width:640px){ section{ padding-left:64px; padding-right:64px; } }
-
-  .inner{ max-width:var(--maxw); }
-  .inner.wide{ max-width:960px; }
-
-  .eyebrow{
-    font-family:'Space Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--ochre);
-    margin:0 0 18px;
-  }
-  .eyebrow .depth{ color:var(--ink-faint); margin-right:10px; }
-
-  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:600; margin:0; line-height:1.05; }
-
-  /* ---------- HERO ---------- */
-  #hero{ min-height:100vh; padding-top:100px; }
-  .hero-name{
-    font-size:clamp(48px, 11vw, 118px);
-    letter-spacing:-0.01em;
-    color:var(--ink);
-    margin:0;
-  }
-  .hero-name .accent{ color:var(--rust); font-style:italic; font-weight:500; }
-  .hero-role{
-    font-family:'Space Mono', monospace;
-    font-size:14px;
-    letter-spacing:0.05em;
-    color:var(--teal);
-    margin:18px 0 30px;
-    text-transform:uppercase;
-  }
-  .hero-desc{
-    font-size:19px;
-    line-height:1.65;
-    color:var(--ink-dim);
-    max-width:560px;
-    font-weight:300;
-  }
-  .hero-links{
-    margin-top:44px;
-    display:flex;
-    gap:28px;
-    flex-wrap:wrap;
-  }
-  .hero-links a{
-    font-family:'Space Mono', monospace;
-    font-size:13px;
-    text-decoration:none;
-    border-bottom:1px solid var(--line);
-    padding-bottom:4px;
-    color:var(--ink-dim);
-    transition:color .25s ease, border-color .25s ease;
-  }
-  .hero-links a:hover{ color:var(--rust); border-color:var(--rust); }
-
-  .hero-strip{
-    position:absolute; bottom:60px; left:32px; right:32px;
-    display:flex; gap:4px; height:6px;
-  }
-  @media (min-width:640px){ .hero-strip{ left:64px; right:64px; } }
-  .hero-strip span{ flex:1; border-radius:2px; opacity:0.8; }
-
-  /* ---------- SECTION LABEL ---------- */
-  h2.title{
-    font-size:clamp(30px, 5vw, 46px);
-    margin-bottom:36px;
-  }
-
-  /* ---------- PROFILE ---------- */
-  .lede{ font-size:18px; line-height:1.75; color:var(--ink-dim); font-weight:300; max-width:620px; }
-  .info-grid{
-    margin-top:52px;
-    display:grid;
-    grid-template-columns:1fr;
-    gap:28px;
-  }
-  @media (min-width:640px){ .info-grid{ grid-template-columns: 140px 1fr; row-gap:26px; } }
-  .info-label{
-    font-family:'Space Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--ink-faint);
-    padding-top:2px;
-  }
-  .info-value{ font-size:16px; color:var(--ink); line-height:1.6; }
-  .info-value .sub{ color:var(--ink-dim); font-size:14px; display:block; margin-top:2px; }
-  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
-  .tag{
-    font-family:'Space Mono', monospace;
-    font-size:12px;
-    padding:5px 10px;
-    border:1px solid var(--line);
-    border-radius:20px;
-    color:var(--ink-dim);
-  }
-
-  /* ---------- EXPERIENCE ---------- */
-  .xp-list{ margin-top:44px; display:flex; flex-direction:column; }
-  .xp-item{
-    padding:28px 0;
-    border-top:1px solid var(--line);
-    display:grid;
-    grid-template-columns:1fr;
-    gap:10px;
-  }
-  @media (min-width:640px){ .xp-item{ grid-template-columns: 190px 1fr; gap:32px; } }
-  .xp-item:last-child{ border-bottom:1px solid var(--line); }
-  .xp-date{
-    font-family:'Space Mono', monospace;
-    font-size:12px;
-    color:var(--ink-faint);
-    padding-top:4px;
-  }
-  .xp-role{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin-bottom:4px; }
-  .xp-org{ font-family:'Space Mono', monospace; font-size:13px; color:var(--teal); margin-bottom:12px; display:block; }
-  .xp-desc{ color:var(--ink-dim); font-size:15px; line-height:1.7; font-weight:300; max-width:560px; }
-
-  /* ---------- PROJECTS ---------- */
-  .proj-grid{ margin-top:44px; display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line); }
-  @media (min-width:800px){ .proj-grid{ grid-template-columns:1fr 1fr; } }
-  .proj-card{
-    background:var(--bg);
-    padding:34px;
-    position:relative;
-    transition:background .3s ease;
-  }
-  .proj-card:hover{ background:var(--bg-soft); }
-  .proj-card::before{
-    content:'';
-    position:absolute; top:0; left:0; width:100%; height:3px;
-    background:var(--accent, var(--rust));
-  }
-  .proj-num{
-    font-family:'Space Mono', monospace;
-    font-size:11px;
-    color:var(--ink-faint);
-    display:block;
-    margin-bottom:14px;
-  }
-  .proj-title{ font-family:'Fraunces', serif; font-size:21px; font-weight:600; margin-bottom:10px; }
-  .proj-tags{ display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 4px; }
-  .proj-tags span{
-    font-family:'Space Mono', monospace;
-    font-size:10.5px;
-    color:var(--ink-faint);
-    border:1px solid var(--line);
-    padding:3px 8px;
-    border-radius:20px;
-  }
-  .proj-desc{ color:var(--ink-dim); font-size:14.5px; line-height:1.7; font-weight:300; }
-
-  .proj-note{
-    margin-top:28px;
-    padding:20px 24px;
-    border:1px dashed var(--line);
-    font-size:14px;
-    color:var(--ink-dim);
-    line-height:1.7;
-    font-weight:300;
-  }
-  .proj-note b{ color:var(--ink); font-weight:500; }
-
-  /* ---------- STACK ---------- */
-  .stack-grid{ margin-top:44px; display:grid; grid-template-columns:1fr; gap:36px; }
-  @media (min-width:640px){ .stack-grid{ grid-template-columns:1fr 1fr; } }
-  .stack-group-title{
-    font-family:'Space Mono', monospace;
-    font-size:12px;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--ochre);
-    margin-bottom:14px;
-  }
-  .stack-items{ color:var(--ink-dim); font-size:15px; line-height:1.9; font-weight:300; }
-
-  /* ---------- RECOGNITION ---------- */
-  .rec-list{ margin-top:44px; display:flex; flex-direction:column; gap:0; }
-  .rec-item{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:18px 0; border-top:1px solid var(--line);
-    gap:20px;
-  }
-  .rec-list .rec-item:last-of-type{ border-bottom:1px solid var(--line); }
-  .rec-name{ font-size:16px; color:var(--ink); }
-  .rec-sub{ font-family:'Space Mono', monospace; font-size:12px; color:var(--ink-faint); white-space:nowrap; }
-
-  .cert-title{ margin-top:56px; }
-  .cert-grid{ margin-top:20px; display:grid; grid-template-columns:1fr; gap:10px; }
-  @media (min-width:640px){ .cert-grid{ grid-template-columns:1fr 1fr; } }
-  .cert-item{
-    font-size:14.5px; color:var(--ink-dim); font-weight:300;
-    padding:12px 16px; border:1px solid var(--line); border-radius:6px;
-  }
-
-  /* ---------- CONTACT ---------- */
-  #contact{ justify-content:center; }
-  .contact-head{
-    font-size:clamp(34px, 7vw, 64px);
-    max-width:640px;
-    line-height:1.1;
-  }
-  .contact-head .accent{ color:var(--rust); font-style:italic; }
-  .contact-links{ margin-top:44px; display:flex; flex-direction:column; gap:16px; }
-  .contact-links a{
-    font-family:'Space Mono', monospace;
-    font-size:15px;
-    text-decoration:none;
-    color:var(--ink-dim);
-    display:inline-flex; align-items:center; gap:10px;
-    width:fit-content;
-    transition:color .25s ease;
-  }
-  .contact-links a:hover{ color:var(--rust); }
-  .contact-links a .arrow{ opacity:0; transform:translateX(-4px); transition:all .25s ease; }
-  .contact-links a:hover .arrow{ opacity:1; transform:translateX(0); }
-
-  footer{
-    padding:36px 32px 48px;
-    border-top:1px solid var(--line);
-    font-family:'Space Mono', monospace;
-    font-size:11px;
-    color:var(--ink-faint);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  }
-  @media (min-width:900px){ footer{ padding-left:64px; padding-right:64px; margin-left:56px; } }
-
-  /* reveal on scroll */
-  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.in-view{ opacity:1; transform:translateY(0); }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/research.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/skills.css">
+<link rel="stylesheet" href="css/contact.css">
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="grain"></div>
-<div class="top-progress" id="topProgress"></div>
+<header class="site-header band">
+  <a class="brand" href="#top">Aniruddha Ray</a>
+  <nav aria-label="Sections">
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<!-- signature core-sample rail -->
-<div class="rail" aria-hidden="true">
-  <div class="rail-cap">0m</div>
-  <div class="rail-track" id="railTrack"></div>
-  <div class="rail-cap">100m</div>
-</div>
-
-<nav class="corner" aria-label="Section navigation">
-  <ul id="navList">
-    <li><a href="#hero" data-target="hero"><span class="n">00</span> Surface</a></li>
-    <li><a href="#profile" data-target="profile"><span class="n">01</span> Profile</a></li>
-    <li><a href="#experience" data-target="experience"><span class="n">02</span> Experience</a></li>
-    <li><a href="#projects" data-target="projects"><span class="n">03</span> Projects</a></li>
-    <li><a href="#stack" data-target="stack"><span class="n">04</span> Stack</a></li>
-    <li><a href="#recognition" data-target="recognition"><span class="n">05</span> Recognition</a></li>
-    <li><a href="#contact" data-target="contact"><span class="n">06</span> Contact</a></li>
-  </ul>
-</nav>
-
-<main>
-
-  <section id="hero">
-    <div class="inner">
-      <p class="eyebrow">Serampore, West Bengal, India</p>
-      <h1 class="hero-name">ANIRUDDHA<br><span class="accent">RAY</span></h1>
-      <p class="hero-role">B.Tech CSE, IIEST Shibpur '28 — Data Science &amp; Applied ML</p>
-      <p class="hero-desc">I build models that know the terrain they're standing on — anatomical priors for CT scans, geological priors for mineral maps, and the occasional trading strategy that has to survive contact with a real market. Data science and deep learning, kept honest by the domain underneath.</p>
-      <div class="hero-links">
-        <a href="https://github.com/Aniruddha-Ray" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/aniruddha-ray-090b71350" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:rayraolman@gmail.com">Email ↗</a>
+<main id="main">
+  <section class="hero band" id="top">
+    <div class="hero-text">
+      <h1>Aniruddha Ray</h1>
+      <p class="lead">I’m a computer science undergraduate at IIEST Shibpur working on medical image segmentation, voice-fraud detection and agentic AI.</p>
+      <div data-mount="status"></div>
+      <p class="actions">
+        <a class="button" href="#projects">See projects</a>
+        <a class="button quiet" href="#contact">Get in touch</a>
+      </p>
+    </div>
+    <figure class="slice">
+      <div class="slice-frame">
+        <img src="assets/ct-slice.svg" width="640" height="492" alt="Illustration of an abdominal CT slice with each organ filled in its own colour, the way a segmentation model labels it.">
+        <span style="left:26%;top:40%">Liver</span>
+        <span style="left:73%;top:32%">Stomach</span>
+        <span style="left:29%;top:71%">Kidney</span>
+        <span style="left:71%;top:71%">Kidney</span>
+        <span style="left:65%;top:53.5%">Pancreas</span>
+        <span class="along" style="left:87%;top:57%">Spleen</span>
       </div>
-    </div>
-    <div class="hero-strip" aria-hidden="true">
-      <span style="background:var(--rust)"></span>
-      <span style="background:var(--ochre)"></span>
-      <span style="background:var(--teal)"></span>
-      <span style="background:var(--ink-faint)"></span>
-      <span style="background:var(--rust)"></span>
-    </div>
+      <figcaption>An abdominal CT slice, labeled organ by organ. Illustration, not patient data.</figcaption>
+    </figure>
   </section>
 
-  <section id="profile">
-    <div class="inner reveal">
-      <p class="eyebrow"><span class="depth">12m</span>Profile</p>
-      <h2 class="title">Working across imaging, geology, and markets</h2>
-      <p class="lede">I'm a Computer Science undergraduate at IIEST Shibpur focused on data science, machine learning and deep learning. Most of my work starts with a real dataset and ends somewhere between a deployed model and a working pipeline — EDA, feature engineering, architecture, and the deployment step that most tutorials skip. I have a soft spot for problems where domain structure (anatomy, geology, market physics) can be built into the model instead of learned from scratch.</p>
-
-      <div class="info-grid">
-        <div class="info-label">Education</div>
-        <div class="info-value">B.Tech, Computer Science &amp; Technology<span class="sub">IIEST Shibpur · 2024 – 2028</span></div>
-
-        <div class="info-label">Domains</div>
-        <div class="info-value">
-          <div class="tag-row">
-            <span class="tag">Data Science</span>
-            <span class="tag">ML &amp; Deep Learning</span>
-            <span class="tag">MLOps</span>
-            <span class="tag">Medical Imaging</span>
-            <span class="tag">Geospatial / Remote Sensing</span>
-            <span class="tag">Quant Finance</span>
-          </div>
-        </div>
-
-        <div class="info-label">Core Stack</div>
-        <div class="info-value">Python, SQL, PyTorch, MONAI, MLflow, XGBoost, LightGBM, SVM, ANN, LSTM</div>
-
-        <div class="info-label">Math</div>
-        <div class="info-value">Probability, statistics and optimization — the layer underneath the models that actually explains why they work.</div>
-      </div>
-    </div>
+  <section class="band" id="experience">
+    <h2>Experience</h2>
+    <div data-mount="experience"></div>
   </section>
 
-  <section id="experience">
-    <div class="inner wide reveal">
-      <p class="eyebrow"><span class="depth">28m</span>Experience</p>
-      <h2 class="title">Experience</h2>
-
-      <div class="xp-list">
-        <div class="xp-item">
-          <div class="xp-date">May 2026 — Present</div>
-          <div>
-            <div class="xp-role">Summer Intern</div>
-            <span class="xp-org">IDEAS Technology Innovation Hub · Indian Statistical Institute, Kolkata</span>
-            <p class="xp-desc">Designing and building an adaptive multi-agent autonomous data science pipeline — end-to-end workflow automation spanning backend, frontend, database integration, containerization and cloud deployment.</p>
-          </div>
-        </div>
-
-        <div class="xp-item">
-          <div class="xp-date">May 2026 — Jul 2026</div>
-          <div>
-            <div class="xp-role">Summer Research Intern</div>
-            <span class="xp-org">Indian Institute of Technology (ISM), Dhanbad</span>
-            <p class="xp-desc">Built an atlas-guided Vision Transformer for 3D multi-organ CT segmentation on AMOS22 — anatomical priors folded into the transformer via cross-attention, so the model localizes structures instead of just pattern-matching voxels.</p>
-          </div>
-        </div>
-
-        <div class="xp-item">
-          <div class="xp-date">May 2026 — Jul 2026</div>
-          <div>
-            <div class="xp-role">Data Analyst Intern</div>
-            <span class="xp-org">Bluestock™</span>
-            <p class="xp-desc">Built an end-to-end financial analytics platform covering the Nifty 100 — ETL pipelines, a SQLite store, a financial ratio and valuation engine, a peer-comparison module, an NLP-based pros &amp; cons generator, PDF reporting, and a FastAPI backend behind a Streamlit dashboard.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="band blush" id="research">
+    <div data-mount="research"></div>
   </section>
 
-  <section id="projects">
-    <div class="inner wide reveal">
-      <p class="eyebrow"><span class="depth">55m</span>Projects</p>
-      <h2 class="title">Selected projects</h2>
-
-      <div class="proj-grid">
-        <div class="proj-card" style="--accent:var(--teal)">
-          <span class="proj-num">01</span>
-          <div class="proj-title">Atlas-Guided ViT-UNETR</div>
-          <p class="proj-desc">A custom MONAI-based architecture for 3D multi-organ CT segmentation (AMOS22). A ViT attends over anatomical tokens generated from probability and distance maps, so structure location is informed rather than inferred from scratch. Benchmarked against UNETR and UNet3D baselines with DiceCELoss.</p>
-          <div class="proj-tags"><span>PyTorch</span><span>MONAI</span><span>ViT</span><span>Medical Imaging</span></div>
-        </div>
-
-        <div class="proj-card" style="--accent:var(--rust)">
-          <span class="proj-num">02</span>
-          <div class="proj-title">Geology Aware MPM</div>
-          <p class="proj-desc">Geologically-constrained CNN and ViT architectures for mineral prospectivity mapping. Soft and hard geological constraints are fused directly into the patch embedding step rather than bolted on as a separate stage. Validated on synthetic data with a copper case study.</p>
-          <div class="proj-tags"><span>CNN</span><span>ViT</span><span>Remote Sensing</span><span>Geology</span></div>
-        </div>
-
-        <div class="proj-card" style="--accent:var(--rust)">
-          <span class="proj-num">03</span>
-          <div class="proj-title">Multi-Agent Autonomous Data Science Pipeline</div>
-          <p class="proj-desc">Designing and building an adaptive multi-agent autonomous data science pipeline — end-to-end workflow automation spanning backend, frontend, database integration, containerization and cloud deployment.</p>
-          <div class="proj-tags"><span>Python</span><span>LangGraph</span><span>Docker</span><span>MLOps</span></div>
-        </div>
-
-        <div class="proj-card" style="--accent:var(--ochre)">
-          <span class="proj-num">04</span>
-          <div class="proj-title">Audio Deepfake Detection</div>
-          <p class="proj-desc">A CNN–LSTM and SVM ensemble for detecting synthetic speech, reaching 99.59% accuracy — combining learned temporal features with a classical classifier for robustness.</p>
-          <div class="proj-tags"><span>CNN-LSTM</span><span>SVM</span><span>Audio</span></div>
-        </div>
-
-        <div class="proj-card" style="--accent:var(--rust)">
-          <span class="proj-num">05</span>
-          <div class="proj-title">ML Momentum Trading Strategy</div>
-          <p class="proj-desc">A machine-learning-based momentum strategy for equities, backtested to a Sharpe ratio of 1.31 and a 68.4% return — built around feature engineering on price and volume rather than a black-box signal.</p>
-          <div class="proj-tags"><span>Quant Finance</span><span>Feature Engineering</span></div>
-        </div>
-
-        <div class="proj-card" style="--accent:var(--teal)">
-          <span class="proj-num">06</span>
-          <div class="proj-title">Bluestock Nifty 100 Analytics Platform</div>
-          <p class="proj-desc">End-to-end financial analytics platform: ETL pipelines, a SQLite backend, a financial ratio and valuation engine, a stock screener, peer comparison, an NLP-generated pros &amp; cons summary, and automated PDF reporting behind a FastAPI + Streamlit stack.</p>
-          <div class="proj-tags"><span>FastAPI</span><span>Streamlit</span><span>ReportLab</span><span>SQL</span></div>
-        </div>
-      </div>
-
-      <p class="proj-note"><b>Also on the bench:</b> an analysis of 211K+ trades across 32 Hyperliquid accounts against a Fear &amp; Greed sentiment dataset — fear periods produced the strongest PnL and shorts outperformed longs during fear windows — wrapped in an interactive Chart.js dashboard.</p>
-    </div>
+  <section class="band" id="projects">
+    <h2>Projects</h2>
+    <div data-mount="projects"></div>
   </section>
 
-  <section id="stack">
-    <div class="inner wide reveal">
-      <p class="eyebrow"><span class="depth">82m</span>Stack</p>
-      <h2 class="title">Tools &amp; technologies</h2>
-
-      <div class="stack-grid">
-        <div>
-          <div class="stack-group-title">Languages &amp; Core</div>
-          <div class="stack-items">Python, SQL</div>
-        </div>
-        <div>
-          <div class="stack-group-title">ML / DL</div>
-          <div class="stack-items">PyTorch, MONAI, XGBoost, LightGBM, SVM, ANN, LSTM</div>
-        </div>
-        <div>
-          <div class="stack-group-title">MLOps</div>
-          <div class="stack-items">MLflow, containerization, cloud deployment</div>
-        </div>
-        <div>
-          <div class="stack-group-title">Data &amp; Apps</div>
-          <div class="stack-items">Streamlit, FastAPI, SQLite, ReportLab, Chart.js</div>
-        </div>
-      </div>
-    </div>
+  <section class="band deep" id="skills">
+    <h2>Skills</h2>
+    <div data-mount="skills"></div>
   </section>
 
-  <section id="recognition">
-    <div class="inner wide reveal">
-      <p class="eyebrow"><span class="depth">97m</span>Recognition</p>
-      <h2 class="title">Recognition &amp; certifications</h2>
-
-      <div class="rec-list">
-        <div class="rec-item">
-          <div class="rec-name">Top Performer — Summer Analytics Program</div>
-          <div class="rec-sub">IIT Guwahati</div>
-        </div>
-        <div class="rec-item">
-          <div class="rec-name">Top Performer — SPARQ Hackathon</div>
-          <div class="rec-sub">ISI Kolkata</div>
-        </div>
-      </div>
-
-      <h3 class="title cert-title" style="font-size:20px;">Certifications</h3>
-      <div class="cert-grid">
-        <div class="cert-item">Remote Sensing &amp; Data Analysis</div>
-        <div class="cert-item">Oracle Cloud Infrastructure — Data Science Professional</div>
-        <div class="cert-item">Summer Analytics — Data Science</div>
-        <div class="cert-item">Data Analyst Internship Certificate</div>
-      </div>
-    </div>
+  <section class="band blush" id="education">
+    <div data-mount="education"></div>
   </section>
-
-  <section id="contact">
-    <div class="inner reveal">
-      <p class="eyebrow"><span class="depth">100m</span>Contact</p>
-      <h2 class="contact-head">Have a dataset<br>worth <span class="accent">drilling into?</span></h2>
-      <div class="contact-links">
-        <a href="mailto:rayraolman@gmail.com">rayraolman@gmail.com <span class="arrow">→</span></a>
-        <a href="https://github.com/Aniruddha-Ray" target="_blank" rel="noopener">github.com/Aniruddha-Ray <span class="arrow">→</span></a>
-        <a href="https://www.linkedin.com/in/aniruddha-ray-090b71350" target="_blank" rel="noopener">linkedin.com/in/aniruddha-ray-090b71350 <span class="arrow">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Aniruddha Ray</span>
-    <span>Serampore, West Bengal, India</span>
-  </footer>
-
 </main>
 
-<script>
-  const sections = [
-    {id:'hero', color:'var(--rust)'},
-    {id:'profile', color:'var(--ochre)'},
-    {id:'experience', color:'var(--teal)'},
-    {id:'projects', color:'var(--rust)'},
-    {id:'stack', color:'var(--ochre)'},
-    {id:'recognition', color:'var(--teal)'},
-    {id:'contact', color:'var(--rust)'}
-  ];
-
-  // build rail bands
-  const track = document.getElementById('railTrack');
-  const n = sections.length;
-  sections.forEach((s, i) => {
-    const band = document.createElement('div');
-    band.className = 'rail-band';
-    band.style.top = (i/n*100) + '%';
-    band.style.height = (100/n) + '%';
-    band.style.background = s.color;
-    band.style.color = s.color;
-    band.dataset.id = s.id;
-    track.appendChild(band);
-
-    const marker = document.createElement('div');
-    marker.className = 'rail-marker';
-    marker.style.top = ((i+0.5)/n*100) + '%';
-    marker.textContent = document.querySelector(`#${s.id} .eyebrow .depth`) ?
-      document.querySelector(`#${s.id} .eyebrow .depth`).textContent : (i===0? '0m':'');
-    marker.dataset.id = s.id;
-    track.appendChild(marker);
-  });
-
-  const navLinks = document.querySelectorAll('nav.corner a');
-  const bands = document.querySelectorAll('.rail-band');
-  const markers = document.querySelectorAll('.rail-marker');
-
-  function setActive(id){
-    navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
-    bands.forEach(b => b.classList.toggle('active', b.dataset.id === id));
-    markers.forEach(m => m.classList.toggle('active', m.dataset.id === id));
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting){ setActive(e.target.id); }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('section').forEach(s => io.observe(s));
-
-  // reveal on scroll
-  const revealIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
-
-  // top progress bar (mobile-oriented but harmless on desktop)
-  const progress = document.getElementById('topProgress');
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-    progress.style.width = scrolled + '%';
-  });
-
-  setActive('hero');
-</script>
-
+<footer class="band contact" id="contact">
+  <div data-mount="contact"></div>
+  <noscript><p>This page needs JavaScript for the full content. You can also find me at <a href="https://github.com/Aniruddha-Ray">github.com/Aniruddha-Ray</a>.</p></noscript>
+</footer>
 </body>
 </html>

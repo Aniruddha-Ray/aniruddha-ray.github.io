@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 492">
+  <defs>
+    <linearGradient id="liver" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffc4d1"/><stop offset="1" stop-color="#f590aa"/></linearGradient>
+    <linearGradient id="stomach" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ffe171"/><stop offset="1" stop-color="#f9bd1e"/></linearGradient>
+    <linearGradient id="kidney" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#b9f0e4"/><stop offset="1" stop-color="#6fd3c1"/></linearGradient>
+    <linearGradient id="spleen" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#ff8f75"/><stop offset="1" stop-color="#ec5a45"/></linearGradient>
+    <linearGradient id="cavity" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#15299a"/><stop offset="1" stop-color="#0b1866"/></linearGradient>
+  </defs>
+  <!-- skin and fat, muscle wall, cavity -->
+  <path fill="#a9b8ff" d="M320 14C480 10 630 104 632 250 634 392 506 480 320 474 134 480 6 392 8 250 10 104 160 10 320 14Z"/>
+  <path fill="#5f78f2" d="M320 34C470 30 608 118 610 250 612 380 496 458 320 452 144 458 28 380 30 250 32 118 170 30 320 34Z"/>
+  <path fill="url(#cavity)" d="M320 56C456 52 584 130 586 246 588 330 540 396 440 410 400 416 380 384 320 384 260 384 240 416 200 410 100 396 52 330 54 246 56 130 184 52 320 56Z"/>
+  <!-- ribs -->
+  <g fill="#fff">
+    <ellipse cx="93" cy="128" rx="24" ry="8" transform="rotate(-44 93 128)"/><ellipse cx="547" cy="128" rx="24" ry="8" transform="rotate(44 547 128)"/>
+    <ellipse cx="42" cy="246" rx="8" ry="25"/><ellipse cx="598" cy="246" rx="8" ry="25"/>
+    <ellipse cx="88" cy="368" rx="24" ry="8" transform="rotate(42 88 368)"/><ellipse cx="552" cy="368" rx="24" ry="8" transform="rotate(-42 552 368)"/>
+    <ellipse cx="184" cy="428" rx="23" ry="7" transform="rotate(12 184 428)"/><ellipse cx="456" cy="428" rx="23" ry="7" transform="rotate(-12 456 428)"/>
+  </g>
+  <!-- vertebra -->
+  <path fill="#fff" d="M320 322c34 0 54 16 54 38 0 14-8 22-16 28l44 10c10 3 8 14-2 14l-52-2c-8 4-14 14-18 34-2 8-18 8-20 0-4-20-10-30-18-34l-52 2c-10 0-12-11-2-14l44-10c-8-6-16-14-16-28 0-22 20-38 54-38Z"/>
+  <path fill="#d5dcff" d="M374 360c0 14-8 22-16 28l44 10c10 3 8 14-2 14l-52-2c-8 4-14 14-18 34-1 4-5 6-10 6v-58c30 0 48-10 54-32Z"/>
+  <ellipse cx="320" cy="402" rx="17" ry="13" fill="#0b1866"/>
+  <!-- organs -->
+  <g stroke-width="3" stroke-linejoin="round">
+    <path fill="url(#liver)" stroke="#ffe3ea" d="M70 252C62 150 150 76 270 76 344 74 376 100 352 134 330 166 296 168 276 208 260 244 236 262 216 288 190 320 118 338 92 318 76 302 71 276 70 252Z"/>
+    <path fill="none" stroke="#e0708e" stroke-width="5" stroke-linecap="round" d="M250 118c-20 22-52 30-78 34M212 140c-2 16-8 26-18 36M122 262c20 8 40 6 58-6"/>
+    <ellipse cx="292" cy="222" rx="17" ry="29" transform="rotate(24 292 222)" fill="#7fd66b" stroke="#c6f5b8"/>
+    <path fill="url(#stomach)" stroke="#fff1b0" d="M378 112C436 72 536 110 544 178 550 226 502 244 464 228 432 214 424 192 396 186 358 178 348 134 378 112Z"/>
+    <path fill="none" stroke="#e09c00" stroke-width="5" stroke-linecap="round" d="M408 128c30-10 62-2 84 18M470 200c16 6 32 4 46-6"/>
+    <path fill="#ffb27a" stroke="#ffd9bc" d="M322 262C340 240 372 250 400 244 436 238 484 246 508 262 520 272 510 288 492 284 448 272 408 286 368 278 346 274 338 288 324 284 312 280 314 270 322 262Z"/>
+    <path fill="url(#spleen)" stroke="#ffc0b0" d="M562 206C586 240 576 318 540 350 524 362 512 348 518 328 528 292 524 262 534 224 540 204 552 194 562 206Z"/>
+    <path fill="url(#kidney)" stroke="#e2fff8" d="M176 298c34-6 62 22 58 48-2 14-20 10-22 22-2 14-20 26-40 20-28-8-42-34-34-58 5-18 20-29 38-32Z"/>
+    <path fill="url(#kidney)" stroke="#e2fff8" d="M464 298c-34-6-62 22-58 48 2 14 20 10 22 22 2 14 20 26 40 20 28-8 42-34 34-58-5-18-20-29-38-32Z"/>
+    <ellipse cx="286" cy="304" rx="24" ry="17" fill="#8fc7ff" stroke="#d6ebff"/>
+    <circle cx="348" cy="306" r="18" fill="#ff5b4d" stroke="#ffc0b0"/>
+  </g>
+</svg>

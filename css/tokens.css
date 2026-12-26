@@ -1,0 +1,21 @@
+/* Colours, type and spacing. Change the look of the whole site here. */
+:root {
+  color-scheme: light;
+
+  --blue: #1e3fd8;
+  --blue-deep: #0f1f7a;
+  --blue-pale: #c5cfff;
+  --blush: #ffd9e1;
+  --rose: #f590aa;
+  --yellow: #ffd33d;
+  --paper: #fff;
+  --ink: #0c1338;
+  --ink-soft: #444b70;
+  --rule: #cdd2ea;
+
+  --display: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+  --gutter: max(5vw, 18px);
+  --band: clamp(56px, 7vw, 104px);
+}
